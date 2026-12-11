@@ -10,6 +10,21 @@ updates:
       cargo:
         applies-to: version-updates
         patterns: ["*"]
+    ignore:
+      # windows-capture brings its own `windows` (0.62 with 2.0.1). A newer one
+      # here puts two copies in the app and breaks the build (#92). Raise both
+      # together when windows-capture moves.
+      - dependency-name: windows
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Tauri refuses to build when the Rust crate and the npm package differ in
+      # minor version, and each weekly PR can move only its own half (#93).
+      # Bump a Tauri minor by hand, both halves in one PR; patches still arrive.
+      - dependency-name: tauri
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: tauri-build
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: tauri-plugin-updater
+        update-types: ["version-update:semver-minor"]
   - package-ecosystem: npm
     directory: /app
     schedule:
@@ -18,6 +33,14 @@ updates:
       npm:
         applies-to: version-updates
         patterns: ["*"]
+    ignore:
+      # The other half of the Tauri pair (see cargo above).
+      - dependency-name: "@tauri-apps/api"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@tauri-apps/cli"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@tauri-apps/plugin-updater"
+        update-types: ["version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
