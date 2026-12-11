@@ -1,0 +1,76 @@
+name: Audit
+
+# Known vulnerabilities in dependencies (docs/decisions: audit-on-schedule).
+# A new advisory says something about main, not about the PR that happens to
+# be open. So main is audited every day, and a PR is audited only for the
+# ecosystem whose manifest or lock file it changes. A red run on main becomes
+# an issue (nightshift opens `ci red: Audit on main`; GitHub also mails the
+# owner of a failed scheduled run).
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - Cargo.lock
+      - "**/Cargo.toml"
+      - app/package.json
+      - app/package-lock.json
+      - .github/workflows/audit.yml
+
+# Third-party tools run here (cargo-audit, npm): read-only token, not kept in
+# .git/config.
+permissions:
+  contents: read
+
+jobs:
+  cargo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2  # a PR's merge commit and its base, for the diff below
+      - name: Does this run concern Cargo dependencies?
+        id: scope
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != pull_request ] ||
+             git diff --name-only HEAD^1 HEAD |
+               grep -Eq '(^|/)Cargo\.(toml|lock)$|^\.github/workflows/audit\.yml$'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "This PR changes no Cargo manifest or lock file: nothing to audit."
+          fi
+      - uses: taiki-e/install-action@v2
+        if: steps.scope.outputs.run
+        with:
+          tool: cargo-audit
+      # Fails on known vulnerabilities; unmaintained-crate notices only warn.
+      - run: cargo audit
+        if: steps.scope.outputs.run
+
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Does this run concern npm dependencies?
+        id: scope
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != pull_request ] ||
+             git diff --name-only HEAD^1 HEAD |
+               grep -Eq '^app/package(-lock)?\.json$|^\.github/workflows/audit\.yml$'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "This PR changes no npm manifest or lock file: nothing to audit."
+          fi
+      - uses: actions/setup-node@v7
+        if: steps.scope.outputs.run
+        with:
+          node-version: 22
+      - name: npm audit
+        if: steps.scope.outputs.run
+        working-directory: app
+        run: npm audit --audit-level=high
