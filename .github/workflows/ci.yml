@@ -13,6 +13,7 @@ on:
       - .github/ISSUE_TEMPLATE/**
       - .github/dependabot.yml
       - .github/workflows/pages.yml
+      - .github/workflows/audit.yml
   pull_request:
     paths-ignore:
       - "**.md"
@@ -21,10 +22,11 @@ on:
       - .github/ISSUE_TEMPLATE/**
       - .github/dependabot.yml
       - .github/workflows/pages.yml
+      - .github/workflows/audit.yml
 
 # Only the release job writes to the repo, and it runs no third-party code.
 # Keep the token read-only and out of .git/config elsewhere so third-party
-# tools (cargo-audit, npm packages) can't reuse it.
+# tools (npm packages, cargo installs) can't reuse it.
 permissions:
   contents: read
 
@@ -89,24 +91,6 @@ jobs:
           npm ci
           xvfb-run -a npm run e2e
 
-  audit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-audit
-      # Fails on known vulnerabilities; unmaintained-crate notices only warn.
-      - run: cargo audit
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-      - name: npm audit
-        working-directory: app
-        run: npm audit --audit-level=high
-
   windows-build:
     runs-on: windows-latest
     steps:
@@ -163,8 +147,9 @@ jobs:
   # The installer's signature and latest.json go with them; installed apps
   # read latest.json from the newest release to update themselves.
   # Merges that don't bump the version (Dependabot) release nothing.
+  # Known advisories don't gate a release: audit.yml checks main every day.
   release:
-    needs: [check, e2e, audit, windows-build]
+    needs: [check, e2e, windows-build]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
