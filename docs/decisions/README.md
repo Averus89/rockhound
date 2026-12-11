@@ -12,4 +12,4 @@ Write a record for anything hard to reverse: data shape, public contracts, depen
 |---|---|---|---|
 | 0001 | [Record decisions in docs/decisions](0001-record-decisions.md) | accepted | all |
 | 0002 | [Match the HUD font to templates instead of general OCR](0002-template-matching-not-ocr.md) | accepted | crates/rockhound-core |
-| audit-on-schedule | [Audit dependencies daily on main and on dependency changes, not on every PR](NNNN-audit-on-schedule.md) | proposed | .github/workflows, .github/dependabot.yml |
+| NNNN-audit-on-schedule | [Audit dependencies daily on main and on dependency changes, not on every PR](NNNN-audit-on-schedule.md) | proposed | .github/workflows, .github/dependabot.yml |
