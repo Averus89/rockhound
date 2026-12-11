@@ -1,13 +1,13 @@
 ---
 id: NNNN-audit-on-schedule
 title: Audit dependencies daily on main and on dependency changes, not on every PR
-status: proposed
+status: accepted
 touches: .github/workflows, .github/dependabot.yml
 date: 2026-12-11
 issue: 95
 supersedes: —
 superseded-by: —
-signed-by: <account, set when an owner signs with /sign>
+signed-by: Averus89
 ---
 
 ## Context
@@ -21,7 +21,7 @@ signed-by: <account, set when an owner signs with /sign>
 Recommendation: 3, because an advisory is a fact about `main`, and it is the only option under which a PR that touches no dependency stays green.
 
 ## Decision
-<Option 3 proposed by the implementer of #95, where the owner asked to choose one; signed with /sign>
+Option 3. Proposed by the implementer of #95, where the owner asked to choose one; signed by Averus89 on 2026-12-11 with a 👍 on the record's comment on #95, after approving the workflow patch.
 
 ## Consequences
 - `.github/workflows/audit.yml` holds the two audits; `CI` has no `audit` job and `release` no longer waits for one. A release can go out while an advisory is open; it is at most a day old as a finding and has its issue.
