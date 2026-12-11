@@ -1,5 +1,5 @@
 ---
-id: NNNN-audit-on-schedule
+id: 0003
 title: Audit dependencies daily on main and on dependency changes, not on every PR
 status: accepted
 touches: .github/workflows, .github/dependabot.yml
