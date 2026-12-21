@@ -399,7 +399,13 @@ mod tests {
         let at = |n: &str| names.iter().position(|x| *x == n).unwrap();
         assert_eq!(at("Zenithite"), at("Lindinium") + 1);
         assert_eq!(at("Slag"), at("Ice") + 1);
-        assert_eq!(at("Unobtainium"), at("Slag") + 1);
+        // An unknown tier goes after every ship-mining row (the bundled
+        // table may already end in one, such as Valak's "bespoke").
+        assert!(at("Unobtainium") > at("Slag"));
+        assert_ne!(
+            m.table.sources[at("Unobtainium") + 1].category,
+            Category::ShipMining
+        );
         let z = &m.table.sources[at("Zenithite")];
         assert_eq!(
             (z.base, z.tier.as_deref(), z.max_count),

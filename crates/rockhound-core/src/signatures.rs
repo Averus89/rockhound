@@ -256,13 +256,14 @@ pub(crate) mod tests {
             names(3000, Location::Space),
             ["Capital Wreck Debris", "Small Ground Deposit"]
         );
+        // Valak (a single ship rock, 4000) shares this value and stays first.
         assert_eq!(
             names(4000, Location::Space),
-            ["Salvage Panels", "Large Ground Deposit"]
+            ["Valak", "Salvage Panels", "Large Ground Deposit"]
         );
         assert_eq!(
             names(4000, Location::Planet),
-            ["Large Ground Deposit", "Salvage Panels"]
+            ["Valak", "Large Ground Deposit", "Salvage Panels"]
         );
         // Ship rocks are found everywhere, so they keep their place.
         assert_eq!(

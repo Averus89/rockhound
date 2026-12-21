@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "data_version": "2026.10.19",
-  "sc_version": "4.10.2",
+  "data_version": "2026.12.21",
+  "sc_version": "5.0.0",
   "sources": [
     {
       "name": "Quantainium",
@@ -183,6 +183,13 @@
       "category": "ship_mining",
       "tier": "common",
       "base": 4300,
+      "max_count": 100
+    },
+    {
+      "name": "Valak",
+      "category": "ship_mining",
+      "tier": "bespoke",
+      "base": 4000,
       "max_count": 100
     },
     {
