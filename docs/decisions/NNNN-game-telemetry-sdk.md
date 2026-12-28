@@ -54,7 +54,7 @@ Build rules if option 3 is chosen (they answer questions 2–4 of the issue; eac
 - **No game actions.** `TriggerGameAction` is not called anywhere.
 
 ## Decision
-<the option chosen, by whom, when>
+Option 2, chosen by the owner (Averus89) on 2026-12-28 with a 👍 on that option in issue #125. The question to CIG is cig-oss/starcitizen-sdk#41: its opening post asks about reading the player's own screen, its first comment about `sigextract` reading `Data.p4k` and shipping the signature table. No SDK dependency and no telemetry code until CIG answers or the owner decides otherwise. Re-check on 2027-01-25: with no answer by then, the owner chooses between options 1 and 3. The record stays `proposed`: the Developer Terms are not accepted.
 
 ## Consequences
 Option 1: nothing changes; the `TODO.md` item "Detect space vs planet automatically" stays open for another route (HUD cue).
@@ -64,4 +64,4 @@ Option 2: the issue waits on CIG. The cost is time; nothing is built that would 
 Option 3: the owner is bound by the Developer Terms for Rockhound from the first commit with the dependency. Each game patch needs a tag bump next to the `sigextract` refresh. CI needs `protoc` (a workflow change the owner approves). The work splits into: the `telemetry` module with settings, status and CI; auto location; scan gating; place and ship in History; README and site. If the reading of §4 turns out wrong, the cost is the owner's standing with RSI, not only this feature. To reverse: remove the dependency and the module, ship a release without them, tell players the link is gone (§6); the duties that survive in §6 stay.
 
 ## Revisit if
-CIG answers cig-oss/starcitizen-sdk#12, #30 or the owner's question in a way that changes the reading of §4 or §5; the licence text changes; telemetry gains the signature value (upstream #2, #28, or cig-oss/starcitizen-sdk#40, the request the owner filed on 2026-12-28 for the signature of the player's own ping), which would make the link a replacement for the reader and not an addition; or RSI retires the interface.
+CIG answers cig-oss/starcitizen-sdk#41 (the owner's question), #12 or #30 in a way that changes the reading of §4 or §5; the licence text changes; telemetry gains the signature value (upstream #2, #28, or cig-oss/starcitizen-sdk#40, the request the owner filed on 2026-12-28 for the signature of the player's own ping), which would make the link a replacement for the reader and not an addition; or RSI retires the interface.
