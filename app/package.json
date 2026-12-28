@@ -42,5 +42,12 @@
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
     "webdriverio": "^10.0.2"
+  },
+  "overrides": {
+    "cheerio": {
+      "parse5": "^8.1.1",
+      "parse5-htmlparser2-tree-adapter": "^8.0.2",
+      "parse5-parser-stream": "^8.1.1"
+    }
   }
 }
