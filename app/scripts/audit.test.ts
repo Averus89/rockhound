@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JS module, run by Node in CI without a build step
 import {
@@ -190,5 +192,31 @@ describe("parseExceptions", () => {
         parseExceptions(JSON.stringify({ exceptions: [bad] })),
       ).toThrow();
     }
+  });
+});
+
+// #135: #133 merged the script and the exception file without the workflow
+// change, so Audit on main kept running plain `npm audit` and stayed red. The
+// file and the script only count when the workflow feeds both audits to it.
+describe("the Audit workflow", () => {
+  // vitest runs from app/ (npm test, scripts/check.sh).
+  const workflow = readFileSync(
+    resolve(process.cwd(), "../.github/workflows/audit.yml"),
+    "utf8",
+  );
+
+  it("hands both audit reports to this script", () => {
+    expect(workflow).toMatch(
+      /cargo audit --json[^\n]*\n\s*node app\/scripts\/audit\.mjs cargo/,
+    );
+    expect(workflow).toMatch(
+      /npm audit --json[^\n]*\n\s*node scripts\/audit\.mjs npm --level high/,
+    );
+    expect(workflow).not.toMatch(/npm audit --audit-level/);
+  });
+
+  it("runs on a pull request that changes the exceptions or the script", () => {
+    expect(workflow).toContain("- audit-exceptions.json");
+    expect(workflow).toContain("- app/scripts/audit.mjs");
   });
 });
