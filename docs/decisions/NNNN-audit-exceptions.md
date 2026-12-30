@@ -18,7 +18,7 @@ Tried on 2026-12-28 under Node 22.24 (the CI major):
 - Also css-select ^7: cheerio-select 2.1.0 fails to load (`_compileToken` is gone).
 - npm's own fix is a downgrade to webdriverio 8.46, which still depends on cheerio ^1.0.0-rc.12, the same chain.
 
-So there is no fixed upgrade that works. Record 0003 names this case under "Revisit if", and record NNNN-parse5-override says another such advisory makes its option 3 worth its cost. This is the second time in a week.
+So there is no fixed upgrade that works. Record 0003 names this case under "Revisit if", and record 0004 says another such advisory makes its option 3 worth its cost. This is the second time in a week.
 
 webdriverio loads cheerio only in `element.getHTML()` (BiDi shadow-root path), through a dynamic `import("cheerio")`; the specs in `app/e2e/` do not call it. Nothing that ships in the app depends on these packages.
 
