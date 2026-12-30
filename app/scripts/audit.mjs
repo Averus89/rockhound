@@ -1,4 +1,4 @@
-// Dependency audit with dated exceptions (docs/decisions: NNNN-audit-exceptions).
+// Dependency audit with dated exceptions (docs/decisions: 0005).
 //
 //   npm audit --json | node app/scripts/audit.mjs npm
 //   cargo audit --json | node app/scripts/audit.mjs cargo
