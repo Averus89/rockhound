@@ -49,3 +49,9 @@
   what: static page published to GitHub Pages, with its own inline copy of the signature table
   code: site/index.html
   docs: site/README.md
+
+- name: dependency-audit
+  group: delivery
+  what: daily npm and cargo audit of main that fails on any advisory not listed in audit-exceptions.json with a date not yet past
+  code: app/scripts/audit.mjs
+  docs: docs/decisions/NNNN-audit-exceptions.md
