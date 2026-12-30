@@ -2,6 +2,7 @@
 id: 0001
 title: Record decisions in docs/decisions
 status: accepted
+touches: all
 date: 2026-11-19
 issue: —
 supersedes: —
