@@ -1,5 +1,5 @@
 ---
-id: NNNN-game-telemetry-sdk
+id: 0006
 title: Adopt the official Star Citizen telemetry SDK under its Developer Terms, optional and off by default
 status: proposed
 date: 2026-12-28

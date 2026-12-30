@@ -1,5 +1,5 @@
 ---
-id: NNNN-audit-exceptions
+id: 0005
 title: List advisories without a usable fixed upgrade in an audit exception file with a review date
 status: proposed
 touches: .github/workflows/audit.yml, audit-exceptions.json, app/scripts/audit.mjs
