@@ -2,7 +2,7 @@
 id: NNNN-audit-exceptions
 title: List advisories without a usable fixed upgrade in an audit exception file with a review date
 status: proposed
-touches: .github/workflows/audit.yml, scripts/, app/package.json, app/package-lock.json
+touches: .github/workflows/audit.yml, audit-exceptions.json, app/scripts/audit.mjs
 date: 2026-12-28
 issue: 123
 supersedes: —
@@ -30,12 +30,15 @@ webdriverio loads cheerio only in `element.getHTML()` (BiDi shadow-root path), t
 Recommendation: 3, because it keeps every new advisory failing, names each exception with a date that forces a second look, and does not ship a broken package. Cost: the vulnerable domutils 3 stays in the dev tree until cheerio moves.
 
 ## Decision
-<the option chosen, by whom, when>
+Option 3, chosen by Averus89 on 2026-12-30 with a 👍 on the option's comment on #123 (`/answer 3`).
 
 ## Consequences
-- With 3: `Audit` passes on `main` with the six domutils ids listed until a review date (proposal: 2027-01-31). An expired entry or a new id turns it red again and reaches nightshift as `ci red`. The workflow change goes through the owner-approved patch path (nightshift record 0050).
-- Cost of being wrong: an exception can hide a real risk; here it is limited to dev-only e2e tooling that parses our own app's HTML.
-- Reverse: delete the file and the script call; the workflow goes back to `npm audit --audit-level=high`.
+- `audit-exceptions.json` (repo root) lists each exception: `id` (GHSA or RUSTSEC; a cargo entry also matches an advisory's alias), `ecosystem` (npm or cargo), `package`, `reason`, `until` (YYYY-MM-DD, counts through that day) and `issue`. It starts with the two high domutils ids until 2027-01-31; the four medium ones do not fail at level high and are not listed.
+- `app/scripts/audit.mjs` reads `npm audit --json` or `cargo audit --json` on stdin. It fails on an advisory with no entry (npm: high and critical, as `--audit-level=high` did; cargo: every vulnerability, as `cargo audit` did), on an entry past its date whether still reported or not, and on input that is not a report. An entry still in date that is no longer reported only warns. Tests: `app/scripts/audit.test.ts`.
+- `.github/workflows/audit.yml` pipes both audits into the script, and also runs when the file or the script changes. The workflow change comes through the owner-approved patch path (nightshift record 0050).
+- An expired entry turns the daily run red and reaches nightshift as `ci red`: fix it then, or renew it with a reason the owner sees in review.
+- Cost of being wrong: an exception can hide a real risk. Here that is limited to dev-only e2e tooling that parses our own app's HTML.
+- Reverse: delete the file and the script, and go back to `cargo audit` and `npm audit --audit-level=high` in the workflow.
 
 ## Revisit if
 cheerio or webdriverio release a version that works with domutils >=4.1 (then remove the entries); an exception is renewed twice; a listed package reaches the shipped app.
