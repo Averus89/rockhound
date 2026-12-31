@@ -2,6 +2,7 @@
 id: 0002
 title: Match the HUD font to templates instead of general OCR
 status: accepted
+touches: crates/rockhound-core
 date: 2026-10-14
 issue: —
 supersedes: —
